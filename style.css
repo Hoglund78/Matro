@@ -451,11 +451,12 @@ nav button,.promo p,.sub,.past .open,.batch.past b,.empty.past,.day.past{color:v
 @media(max-width:620px){.filters .chip{flex:1 0 30%;font-size:14px}}
 nav{overflow:clip;overflow-clip-margin:1px}
 
-/* Phone navigation. The same destinations and history are used in both layouts. */
+/* A fixed web navigation bar. UIKit owns navigation in the iPhone bundle. */
 .mobileAccount,.shortTitle{display:none}
 :root[data-tabs]{
-  --inset:env(safe-area-inset-bottom,0px);
-  --dock:calc(86px + var(--inset));
+  --tab-height:56px;
+  --bar-bottom:max(7px,env(safe-area-inset-bottom,0px));
+  --dock:calc(var(--tab-height) + 18px + var(--bar-bottom));
   scroll-padding-bottom:var(--dock)
 }
 [data-tabs] body{
@@ -463,7 +464,7 @@ nav{overflow:clip;overflow-clip-margin:1px}
 }
 [data-tabs] body:has(#toast:not(:empty)){padding-bottom:calc(var(--dock) + 72px)}
 [data-tabs] #toast{bottom:var(--dock);z-index:11}
-[data-tabs] .head{height:auto;flex-wrap:nowrap;gap:8px;padding:24px 0 10px}
+[data-tabs] .head{height:auto;flex-wrap:nowrap;gap:8px;padding:22px 0 10px}
 [data-tabs] .profile{margin-left:auto;min-height:44px}
 [data-tabs] .mobileAccount{
   display:flex;border-radius:50%;width:44px;height:44px;flex-shrink:0
@@ -471,42 +472,30 @@ nav{overflow:clip;overflow-clip-margin:1px}
 .mobileAccount svg{width:28px;height:28px}
 .mobileAccount.active{background:var(--sage);color:var(--green)}
 [data-tabs] nav{
-  position:fixed;z-index:10;inset:auto 0 0;margin-inline:auto;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
-  gap:0;isolation:isolate;overflow:hidden;-webkit-tap-highlight-color:transparent
+  position:fixed;z-index:10;inset:auto 0 0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));
+  height:auto;gap:0;isolation:isolate;-webkit-tap-highlight-color:transparent;
+  padding:7px max(6px,env(safe-area-inset-right),50% - 315px) var(--bar-bottom) max(6px,env(safe-area-inset-left),50% - 315px);
+  background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -4px 20px #132f210c
 }
-[data-tabs] nav [data-go="account"],
-[data-tabs] .fullTitle{display:none}
+[data-tabs] nav [data-go="account"],[data-tabs] .fullTitle{display:none}
 [data-tabs] .shortTitle{display:block}
 [data-tabs] nav button{
-  flex-direction:column;gap:3px;font:500 clamp(11px,3vw,13px)/1.2 system-ui,sans-serif;
-  color:var(--muted);border-radius:28px;min-height:48px
+  flex-direction:column;gap:4px;font:550 clamp(11px,3.15vw,13px)/1.15 system-ui,sans-serif;
+  color:var(--muted);border-radius:18px;height:var(--tab-height);min-width:0;touch-action:manipulation
 }
-[data-tabs] nav button.active{color:var(--green);font-weight:700}
+[data-tabs] nav button.active{color:var(--green);font-weight:750}
 [data-tabs] nav button:focus-visible{outline:2px solid var(--green);outline-offset:-3px}
-[data-tabs] nav svg{display:block;width:23px;height:23px}
-[data-tabs] nav button.active svg{stroke-width:2.3}
-[data-tabs] nav .menuLine{z-index:-1;background:var(--sage);border-radius:32px}
-[data-tabs="ios"] body::after{
-  content:'';position:fixed;inset:auto 0 0;height:calc(var(--dock) + 18px);z-index:9;pointer-events:none;
-  background:linear-gradient(transparent,var(--paper) 85%)
+[data-tabs] nav svg{display:block;width:24px;height:24px;stroke-width:1.85}
+[data-tabs] nav button.active svg{stroke-width:2.35}
+[data-tabs] nav .menuLine{
+  grid-column:1/2;left:0;right:0;z-index:-1;top:7px;bottom:auto;height:var(--tab-height);background:var(--sage);
+  background:color-mix(in srgb,var(--green) 7%,var(--sage));border-radius:18px
 }
-[data-tabs="ios"] nav{
-  width:min(520px,calc(100% - 24px - env(safe-area-inset-left) - env(safe-area-inset-right)));
-  height:66px;bottom:max(10px,var(--inset));padding:5px;border:1px solid var(--line);border-radius:40px;
-  background:var(--surface);background:color-mix(in srgb,var(--surface) 97%,transparent);
-  -webkit-backdrop-filter:blur(20px) saturate(155%);backdrop-filter:blur(20px) saturate(155%);
-  box-shadow:0 4px 24px #10281d21,0 1px 5px #10281d0d
-}
-[data-tabs="ios"] nav .menuLine{top:5px;height:calc(100% - 10px)}
-[data-tabs="android"] nav{
-  height:calc(78px + var(--inset));padding:6px env(safe-area-inset-right) calc(8px + var(--inset)) env(safe-area-inset-left);
-  border-top:1px solid var(--line);background:var(--surface)
-}
-[data-tabs="android"] nav button{gap:9px}
-[data-tabs="android"] nav .menuLine{top:12px;height:32px;background:transparent}
-[data-tabs="android"] nav .menuLine::before{
-  content:'';display:block;margin:auto;width:min(64px,94%);height:100%;border-radius:24px;
-  background:color-mix(in srgb,var(--green) 12%,var(--sage))
+@media(max-height:500px) and (min-width:560px){
+  :root[data-tabs]{--tab-height:44px;--bar-bottom:max(4px,env(safe-area-inset-bottom,0px))}
+  [data-tabs] nav button{flex-direction:row;gap:6px}
+  [data-tabs] nav svg{width:20px;height:20px}
+  [data-tabs] .head{padding:6px 0}
 }
 @media(max-width:355px){
   [data-tabs] .logo{font-size:26px;gap:5px}

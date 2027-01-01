@@ -435,7 +435,7 @@ document.addEventListener('click',e=>{
     case 'editHouse':editAccount(true);break
     case 'invite':invite();break
     case 'dropInvite':dropInvite(+arg);break
-    case 'myBooks':visit('book');filter=arg;render();break
+    case 'myBooks':tabScroll.delete('book');visit('book');query='';filter=arg;render();break
     case 'lunch':lunchForm();break
     case 'clearLunch':setLunch([]);break
     case 'removeLunch':setLunch(lunches().filter((_,n)=>n!==+arg));break

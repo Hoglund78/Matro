@@ -1,5 +1,5 @@
 const prefix='matro:'+self.registration.scope+'@'
-const name=prefix+'db3436a37e1ae5'
+const name=prefix+'18-mobile-nav'
 const files=["./", "fraunces.woff2", "feedback.js", "style.css", "shopping.js", "nutrition.js", "single.js", "garden.svg", "navigation.js", "profile.js", "scanner.js", "manifest.webmanifest", "catalog.js", "icons.js", "dm-sans.woff2", "tomat.svg", "icon-192.png", "icon-180.png", "recipes.json", "zxing.min.js", "lunch.js", "budget.js", "overview.js", "app.js", "icon-512.png"]
 const urls=files.map(f=>new URL(f,self.registration.scope).href)
 self.addEventListener('install',event=>event.waitUntil((async()=>{

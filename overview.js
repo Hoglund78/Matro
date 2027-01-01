@@ -79,7 +79,7 @@ function overview(){
       ${btn('recipe:'+id+':'+slot,icon('BookOpen')+'Visa recept','primary')}</div></article>`
   }
   main.innerHTML=`<section class="toolbar"><div><h1>Idag<i><svg viewBox="0 0 36 36"><path d="M5 18 7 6M13 21 24 9M18 29 31 26"/></svg></i></h1>
-   <p class="dateText">${days[i]} ${today.toLocaleDateString('sv',{day:'numeric',month:'long'})} <small class="versionMark">v17</small></p></div>
+   <p class="dateText">${days[i]} ${today.toLocaleDateString('sv',{day:'numeric',month:'long'})} <small class="versionMark">v18</small></p></div>
    ${btn('scan',scanSymbol+'Skanna vara','outline scanTrigger')}</section>
    <div class="overview"><section class="features">
    ${id?meal(id,i,'Middag'):`<article class="feature"><img src="garden.svg" alt=""><div><h2>Ingen middag planerad</h2>${btn('swap:'+i,'Generera middag','primary')}</div></article>`}

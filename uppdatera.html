@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="sv">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uppdatera Matro</title>
+<style>
+:root{color-scheme:light dark}body{margin:12vh auto;padding:24px;max-width:28rem;font:17px/1.5 system-ui;background:#faf9f4;color:#1c382b}
+h1{font: bold 36px Georgia}a{color:inherit}button{background:#21583e;color:white;border:0;border-radius:30px;font:inherit;padding:12px 22px}
+@media(prefers-color-scheme:dark){body{background:#121b17;color:#faf9f4}}
+</style>
+<h1>Matro</h1>
+<p role="status">Hämtar senaste versionen …</p>
+<button hidden onclick="location.reload()">Försök igen</button>
+<script>
+// This URL is outside the old offline shell. Keep all user data on this origin.
+const sw=navigator.serviceWorker
+const openApp=()=>location.replace('./?uppdaterad='+Date.now()+location.hash)
+async function refresh(){
+  if(!sw)return openApp()
+  const registration=await sw.register('./sw.js',{updateViaCache:'none'})
+  if(!registration.installing)await registration.update()
+  const worker=registration.installing||registration.waiting||registration.active
+  if(worker.state!=='activated')await new Promise((resolve,reject)=>{
+    function check(){
+      if(worker.state==='activated')resolve()
+      if(worker.state==='redundant')reject()
+    }
+    worker.addEventListener('statechange',check)
+    check()
+  })
+  openApp()
+}
+function failed(){
+  document.querySelector('p').textContent='Det gick inte att bekräfta uppdateringen. Kontrollera internetanslutningen och försök igen i Safari.'
+  document.querySelector('button').hidden=false
+}
+setTimeout(failed,25000)
+refresh().catch(failed)
+</script>
+</html>
